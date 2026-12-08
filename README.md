@@ -1,263 +1,34 @@
-# <h1 align="center">Hi 👋, I'm Mostafa Aboheaba</h1>
+# Mostafa Aboheaba
 
-<p align="center">
-  <a href="https://readme-typing-svg.herokuapp.com">
-    <img src="https://readme-typing-svg.herokuapp.com?lines=Senior+Mobile+Software+Engineer;AI+Product+Builder;Flutter+Architect;Agentic+Development+Advocate;Building+AI-Powered+Products;Clean+Architecture+%7C+CI%2FCD+%7C+Automation&center=true&width=850&height=50">
-  </a>
-</p>
+Software Engineer in Alexandria. 7+ years, since September 2017. I started with Angular and Ionic, learned Flutter on the job, and kept shipping from here.
 
-<p align="center">
-  <img align="center" alt="GIF" src="https://i.pinimg.com/originals/a5/35/60/a53560c8088900e266880f779dacced7.gif" width="500"/>
-</p>
+I ship software that stays in production: a school system for about 60 schools, property search with Shaety, sandwich ordering with Wichey, service booking with Tech Time, and Klu for salons and the businesses that run them, through flavors, tests, CI/CD, and release.
 
-<p align="center">
-  <b>Senior Mobile Software Engineer</b> • <b>Flutter Architect</b> • <b>AI Product Builder</b>
-  <br/>
-  Building scalable mobile applications, AI-powered products, and agentic development workflows.
-</p>
+[Portfolio](https://mostafa-aboheaba.github.io/Mostafa-Aboheaba/) · [LinkedIn](https://www.linkedin.com/in/mostafa-khalile/) · [Email](mailto:mostafa.khalile.aboheaba@gmail.com) · [WhatsApp](https://wa.me/201028325558)
 
-<p align="center">
-  📍 Alexandria, Egypt &nbsp;|&nbsp;
-  🌍 Open to Remote & Relocation Opportunities
-</p>
+Email, LinkedIn, or WhatsApp. I usually reply within 24 hours.
 
-<p align="center">
-  <a href="https://mostafa-aboheaba.github.io/Mostafa-Aboheaba">🌐 Portfolio</a> •
-  <a href="https://www.linkedin.com/in/mostafa-khalile/">LinkedIn</a> •
-  <a href="mailto:mostafa.khalile.aboheaba@gmail.com">Email</a> •
-  <a href="https://github.com/Mostafa-Aboheaba">GitHub</a>
-</p>
+## Work
 
-⚠️ Note: Contribution graph may not reflect all work due to private org repos.
+**Klu.** Two apps I build at Watania. My KLU is where people find salons, spas, classes, and other services nearby, compare reviews, see the price, and book a time. KLU Business is the salon side: appointments, staff, customers, and payments. [klu.com.sa](https://klu.com.sa/), [My KLU](https://play.google.com/store/apps/details?id=com.klu.customer) on Google Play, [KLU Business](https://play.google.com/store/apps/details?id=com.klu.employee) on Google Play.
 
----
+**School Everywhere.** The Flutter school product I took to SaaS. About 60 schools, on American, British, and National systems, in Arabic, English, French, and German, with flexible scheduling, chat, and voice recording. Flavors, a CLI for new accounts, TDD, and CI/CD on Azure DevOps and Fastlane. [Play Store](https://play.google.com/store/apps/developer?id=widehorizons&hl=en_US&gl=US).
 
-## 🚀 About Me
+**Shaety.** Property search for apartments, villas, chalets, and compounds, for sale and for rent, across Alexandria, the coast, and Egypt. I built the Flutter app for Android and iOS: search, maps, payments, and screens driven by role and API permissions. [shaety.com](https://shaety.com/), [App Store](https://apps.apple.com/us/app/shaety-%D8%B4%D9%82%D8%AA%D9%89/id6474905739).
 
-I'm a Senior Mobile Software Engineer specializing in building scalable mobile products, modern software architectures, and AI-powered experiences.
+**Wichey.** People choose ingredients and order the sandwich. The app covers dine-in, pickup, and delivery, and they can track the order. I built the Flutter app. [wichey.io](https://wichey.io/), [Google Play](https://play.google.com/store/apps/details?id=com.wichey.Wichey), [App Store](https://apps.apple.com/eg/app/wichey/id1644143528).
 
-Over the years, I've helped deliver production-grade applications across different domains, with a strong focus on:
+**Tech Time.** One Flutter app to book everyday services from more than one business. [techtime.app](https://techtime.app/).
 
-* 📱 Flutter & Mobile Engineering
-* 🏗️ Clean Architecture
-* 🔄 CI/CD & Delivery Automation
-* 💳 Payment & Invoice Solutions
-* 🤖 AI-Powered Features
-* 🧠 Agentic Development Workflows
-* 🚀 Product Engineering
+The other jobs, starting from the Ionic internship, are on the portfolio.
 
-Today, my passion is building software systems where developers and AI agents collaborate to accelerate product delivery and improve engineering quality.
+## Writing
 
----
+I write in Egyptian Arabic on LinkedIn.
 
-## 🎯 Expertise
+- [كيف تخلّصت من فوضى الـ Environments… واكتشفت أقوى سر في إدارة التطبيقات؟](https://www.linkedin.com/pulse/%D9%83%D9%8A%D9%81-%D8%AA%D8%AE%D9%84%D8%B5%D8%AA-%D9%85%D9%86-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D9%80-environments-%D9%88%D8%A7%D9%83%D8%AA%D8%B4%D9%81%D8%AA-%D8%A3%D9%82%D9%88%D9%89-%D8%B3%D8%B1-%D9%81%D9%8A-aboheaba-1rxyf/). November 17, 2025. How I got prod, staging, dev, and test under control.
+- [عشان أهم من الشغل تظبيط الشغل](https://www.linkedin.com/pulse/%D8%B9%D8%B4%D8%A7%D9%86-%D8%A3%D9%87%D9%85-%D9%85%D9%86-%D8%A7%D9%84%D8%B4%D8%BA%D9%84-%D8%AA%D8%B8%D8%A8%D9%8A%D8%B7-mostafa-aboheaba-mirrf/). February 20, 2025. Steps I follow on each feature so the work stays manageable.
 
-* Flutter & Mobile Architecture
-* Clean Architecture
-* Bloc & Riverpod
-* Enterprise Mobile Applications
-* Payment Gateway Integrations
-* FinTech Solutions
-* CI/CD Pipelines
-* Azure DevOps
-* AI-Powered Applications
-* Agentic Development
-* Software Automation
-* Product Engineering
+## Tools
 
----
-
-## 🚀 What I'm Building
-
-### 🤖 AI-Powered Products
-
-Building intelligent mobile experiences using LLMs, AI agents, automation, and modern software architecture.
-
-### ⚙️ Agentic Development Workflows
-
-Designing development systems that leverage AI agents for:
-
-* Product Planning
-* Documentation Generation
-* Architecture Design
-* Code Generation
-* Testing & QA
-* Release Automation
-
-### 📱 Scalable Mobile Applications
-
-Creating production-ready Flutter applications with:
-
-* Clean Architecture
-* Feature-Based Design
-* Scalable State Management
-* Automated Delivery Pipelines
-
----
-
-## 🧠 Engineering Philosophy
-
-> Great software is not just about writing code.
-> It's about building systems that continuously deliver value.
-
-My engineering principles:
-
-* Clean Architecture First
-* Testability Matters
-* Automation Everywhere
-* Product Thinking
-* Continuous Delivery
-* AI-Assisted Development
-* Human + AI Collaboration
-
----
-
-## ⚙️ Technology Stack
-
-### 📱 Mobile
-
-<p>
-  <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white"/>
-  <img src="https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=ios&logoColor=white"/>
-</p>
-
-### 🏗️ Architecture
-
-<p>
-  <img src="https://img.shields.io/badge/Clean_Architecture-000000?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Bloc-State_Management-blue?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Riverpod-State_Management-5C4EE5?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/DDD-Domain_Driven_Design-success?style=for-the-badge"/>
-</p>
-
-### ⚙️ DevOps & Delivery
-
-<p>
-  <img src="https://img.shields.io/badge/Azure_DevOps-0078D7?style=for-the-badge&logo=azuredevops&logoColor=white"/>
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white"/>
-  <img src="https://img.shields.io/badge/CI/CD-Automation-success?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Fastlane-Mobile_Automation-purple?style=for-the-badge"/>
-</p>
-
-### 🤖 AI & Agentic Systems
-
-<p>
-  <img src="https://img.shields.io/badge/OpenAI-GPT-black?style=for-the-badge&logo=openai"/>
-  <img src="https://img.shields.io/badge/Claude-AI-orange?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Gemini-Google_AI-blue?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/AI_Agents-Agentic_Workflows-success?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/RAG-Retrieval_Augmented_Generation-red?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/MCP-Model_Context_Protocol-purple?style=for-the-badge"/>
-</p>
-
-### ☁️ Backend & Cloud
-
-<p>
-  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black"/>
-  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white"/>
-  <img src="https://img.shields.io/badge/REST_API-Integration-blue?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white"/>
-</p>
-
----
-
-## 🚀 Featured Projects
-
-### 🤖 Klu AI
-
-AI-powered platform connecting customers with professionals through intelligent experiences.
-
-**Tech Stack**
-
-Flutter • AI Agents • OpenAI • Firebase • Clean Architecture
-
-
----
-
-### 📱 Enterprise Flutter Architecture
-
-Production-grade Flutter architecture template designed for scalability and maintainability.
-
-**Highlights**
-
-* Clean Architecture
-* Feature Modules
-* Bloc / Riverpod
-* CI/CD Ready
-* Enterprise Standards
-
----
-
-### ⚙️ Agentic Development Starter Kit
-
-A Spec-Driven Development workflow built for AI-assisted software delivery.
-
-**Includes**
-
-* Product Requirement Templates
-* Architecture Templates
-* AI Coding Workflows
-* Documentation Automation
-* QA Automation
-
----
-
-## 🔥 Currently Exploring
-
-* Agentic Software Engineering
-* Spec-Driven Development (SDD)
-* Multi-Agent Systems
-* AI Product Engineering
-* AI-Powered Mobile Experiences
-* Developer Productivity Automation
-* Engineering Leadership
-
----
-
-## 📊 GitHub Analytics
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Mostafa-Aboheaba&show_icons=true&theme=tokyonight&hide_border=true"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=Mostafa-Aboheaba&theme=tokyonight&hide_border=true"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Mostafa-Aboheaba&layout=compact&theme=tokyonight&hide_border=true"/>
-</p>
-
----
-
-## 🤝 Connect With Me
-
-<p align="center">
-  <a href="https://mostafa-aboheaba.github.io/Mostafa-Aboheaba">
-    <img src="https://img.shields.io/badge/Portfolio-Visit_My_Website-success?style=for-the-badge"/>
-  </a>
-
-  <a href="https://www.linkedin.com/in/mostafa-khalile/">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
-  </a>
-
-  <a href="mailto:mostafa.khalile.aboheaba@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/>
-  </a>
-
-  <a href="https://github.com/Mostafa-Aboheaba">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
-  </a>
-</p>
-
----
-
-<p align="center">
-  <i>"Building products, not just features."</i>
-</p>
-
-<p align="center">
-⭐️ From <b>Mostafa Aboheaba</b> with ❤️
-</p>
+Flutter, iOS, and Android. Bloc, Riverpod, Clean Architecture. REST, Firebase, TypeScript, and JavaScript. Azure DevOps and Fastlane for release. Payments with Mada, HyperPay, Apple Pay, and Google Pay.
