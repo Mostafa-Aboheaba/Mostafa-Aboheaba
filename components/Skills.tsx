@@ -2,7 +2,6 @@
 
 import { releaseTools, skills } from "@/data/config";
 import { SectionHeading } from "./SectionHeading";
-import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { trackSectionView } from "@/utils/analytics";
 import { useEffect } from "react";
@@ -33,7 +32,7 @@ export const Skills = () => {
         />
 
         <ul className="max-w-3xl divide-y divide-line border-y border-line">
-          {skills.map((skill, index) => (
+          {skills.map((skill) => (
             <li
               key={skill.name}
               className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3.5 sm:grid-cols-[12rem_1fr_2.5rem]"
@@ -48,12 +47,9 @@ export const Skills = () => {
                 aria-valuemax={100}
                 aria-label={skill.name}
               >
-                <motion.span
-                  className="absolute inset-y-[-1px] left-0 origin-left bg-accent"
+                <span
+                  className="absolute inset-y-[-1px] left-0 bg-accent"
                   style={{ width: `${skill.level}%` }}
-                  initial={{ scaleX: 0 }}
-                  animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
-                  transition={{ duration: 0.8, delay: 0.05 * index, ease: [0.22, 1, 0.36, 1] }}
                 />
               </span>
             </li>

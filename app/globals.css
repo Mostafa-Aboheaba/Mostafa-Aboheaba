@@ -68,9 +68,85 @@ html {
   mix-blend-mode: overlay;
 }
 
+.portrait-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68%;
+  height: 68%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(228, 176, 122, 0.34), transparent 68%);
+  filter: blur(10px);
+  animation: glow-pulse 7s ease-in-out infinite;
+}
+
+.portrait-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.portrait-orbit-a {
+  width: 86%;
+  height: 86%;
+  border-color: rgba(228, 176, 122, 0.16);
+  border-top-color: #e4b07a;
+  border-left-color: rgba(228, 176, 122, 0.75);
+  animation: orbit-spin 18s linear infinite;
+}
+
+.portrait-orbit-b {
+  width: 104%;
+  height: 68%;
+  border-color: rgba(142, 160, 171, 0.18);
+  border-right-color: #c4784a;
+  border-bottom-color: rgba(196, 120, 74, 0.55);
+  animation: orbit-spin 26s linear infinite reverse;
+}
+
+.portrait-orbit-c {
+  width: 62%;
+  height: 102%;
+  border-color: rgba(228, 176, 122, 0.1);
+  border-top-color: rgba(228, 176, 122, 0.85);
+  border-bottom-color: rgba(142, 160, 171, 0.7);
+  animation: orbit-spin 32s linear infinite;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .portrait-orbit,
+  .portrait-glow {
+    animation: none;
   }
 
   *,

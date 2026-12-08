@@ -33,7 +33,7 @@ export const Projects = () => {
         <SectionHeading
           index="05"
           title="Featured Projects"
-          lede="Four Flutter products: schools, homes, sandwiches, and bookings."
+          lede="Klu at Watania, then schools, homes, sandwiches, and bookings."
         />
 
         <div className="flex flex-col gap-8">
@@ -49,13 +49,20 @@ export const Projects = () => {
                     whileHover={{ scale: 1.015 }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <Image
-                      src={getAssetPath(project.image)}
-                      alt={project.imageAlt}
-                      fill
-                      className="object-contain p-6"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
+                    {project.image ? (
+                      <Image
+                        src={getAssetPath(project.image)}
+                        alt={project.imageAlt}
+                        fill
+                        className="object-contain p-6"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_center,var(--accent-soft),transparent_70%)]">
+                        <p className="font-display text-6xl italic tracking-[-0.04em] text-fg">Klu</p>
+                        <p className="text-xs uppercase tracking-[0.22em] text-accent">Watania</p>
+                      </div>
+                    )}
                   </motion.div>
                   <div className={`flex flex-col p-6 sm:p-8 ${imageFirst ? "md:order-2" : "md:order-1"}`}>
                     <h3 className="font-display text-3xl tracking-[-0.03em] text-fg">

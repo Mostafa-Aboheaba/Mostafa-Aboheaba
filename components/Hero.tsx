@@ -1,18 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import { personalInfo } from "@/data/config";
 import { ArrowDown, Download, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { getAssetPath } from "@/utils/paths";
 import { trackSocialClick, trackCVDownload, trackNavigation } from "@/utils/analytics";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
-
-const HeroScene = dynamic(
-  () => import("./HeroScene").then((mod) => mod.HeroScene),
-  { ssr: false }
-);
 
 const socialLinks = [
   {
@@ -186,20 +180,19 @@ export const Hero = () => {
         </div>
 
           <motion.div
-            className="relative mx-auto mt-4 h-[360px] w-full max-w-md lg:mt-0 lg:h-[540px]"
-          initial={reducedMotion ? false : { y: 16 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease }}
-        >
-          <div
-            className="pointer-events-none absolute inset-0"
-            aria-hidden="true"
+            className="relative mx-auto mt-4 h-[420px] w-full max-w-md lg:mt-0 lg:h-[560px]"
+            initial={reducedMotion ? false : { y: 16 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.9, delay: 0.15, ease }}
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--accent-soft),transparent_62%)]" />
-            <HeroScene reducedMotion={reducedMotion} />
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div className="portrait-glow" />
+            <div className="portrait-orbit portrait-orbit-a" />
+            <div className="portrait-orbit portrait-orbit-b" />
+            <div className="portrait-orbit portrait-orbit-c" />
           </div>
-          <div className="absolute inset-0 flex items-start justify-center pt-2 lg:items-center lg:pt-0">
-            <div className="relative aspect-square w-[min(78%,300px)] overflow-hidden rounded-[1.7rem] bg-[#14110e] shadow-plate ring-1 ring-white/10">
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="relative aspect-square w-[min(72%,280px)] overflow-hidden rounded-[1.7rem] bg-[#14110e] shadow-plate ring-1 ring-white/15">
               {imageError ? (
                 <div className="flex h-full w-full items-center justify-center font-display text-5xl text-[#f3eee6]">
                   {getInitials()}

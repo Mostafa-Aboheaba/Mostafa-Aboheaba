@@ -3,15 +3,15 @@ export const siteConfig = {
 };
 
 export const personalInfo = {
-  name: "Mostafa Khalile",
-  title: "Senior Flutter Engineer",
-  tagline: "Flutter products for schools, real estate, and everyday services.",
-  bio: "I ship Flutter products that stay in production: a school system for about 60 schools, real-estate booking in Alexandria, sandwich ordering, and service booking — through flavors, tests, CI/CD, and store release.",
+  name: "Mostafa Aboheaba",
+  title: "Software Engineer",
+  tagline: "Software for schools, real estate, everyday services, and Klu.",
+  bio: "I ship software that stays in production: a school system for about 60 schools, real-estate booking in Alexandria, sandwich ordering, service booking, and Klu — through flavors, tests, CI/CD, and release.",
   about:
-    "I started with Angular and Ionic, learned Flutter on the job, and kept shipping cross-platform apps from Alexandria. The products sit in schools (about 60 School Everywhere accounts, later a SaaS setup), luxury-home booking with Shaety, sandwich ordering with Wichey, everyday service booking with Tech Time, salon and barber POS, maintenance workflows, and a Saudi hiring app tied to Vision 2030. I stay on the parts that keep a release standing: Clean Architecture and modular code, Bloc and Riverpod, permission-based screens, flavors for prod, staging, dev, and test, CI/CD with Azure DevOps and Fastlane, and payments with Mada, HyperPay, Apple Pay, and Google Pay.",
+    "I started with Angular and Ionic, learned Flutter on the job, and kept shipping software from Alexandria. The products sit in schools (about 60 School Everywhere accounts, later a SaaS setup), luxury-home booking with Shaety, sandwich ordering with Wichey, everyday service booking with Tech Time, salon and barber POS, maintenance workflows, a Saudi hiring app tied to Vision 2030, and Klu at Watania, an AI platform that connects customers with professionals. I stay on the parts that keep a release standing: Clean Architecture and modular code, Bloc and Riverpod, permission-based screens, flavors for prod, staging, dev, and test, CI/CD with Azure DevOps and Fastlane, and payments with Mada, HyperPay, Apple Pay, and Google Pay.",
   location: "Alexandria, Egypt",
   since: "September 2017",
-  yearsOfExperience: "5+",
+  yearsOfExperience: "7+",
   email: "mostafa.khalile.aboheaba@gmail.com",
   github: "Mostafa-Aboheaba",
   linkedin: "mostafa-khalile",
@@ -19,7 +19,7 @@ export const personalInfo = {
   photo: "/profile-photo.png",
   cv: "/Mostafa-Aboheaba.pdf",
   stats: {
-    experience: "5+",
+    experience: "7+",
     projects: "20+",
   },
 };
@@ -87,6 +87,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 5,
+    name: "Klu",
+    description:
+      "AI-powered platform I build at Watania. It connects customers with professionals through intelligent experiences.",
+    technologies: ["Flutter", "AI Agents", "OpenAI", "Firebase", "Clean Architecture"],
+    githubUrl: "#",
+    liveUrl: "#",
+    image: "",
+    linkLabel: "",
+    imageAlt: "Klu",
+  },
+  {
     id: 1,
     name: "SchoolEveryWhere",
     description:
@@ -139,7 +151,7 @@ export const projects: Project[] = [
       "People choose ingredients and order the sandwich. I built the Flutter app behind that flow.",
     technologies: ["Flutter", "Dart", "REST APIs"],
     githubUrl: "#",
-    liveUrl: "https://wichey.com/",
+    liveUrl: "https://wichey.io/",
     image: "/projects/wichey.png",
     linkLabel: "Visit site",
     imageAlt: "Wichey sandwich ordering app",
@@ -175,15 +187,16 @@ export interface WorkExperience {
 export const workExperience: WorkExperience[] = [
   {
     id: 2,
-    title: "Flutter Developer",
+    title: "Software Engineer",
     company: "Watania KSA — Mohtawa",
     type: "Full-time",
     location: "Egypt",
     startDate: "September 2023",
     endDate: "Present",
     description:
-      "I take mobile apps from concept through design, test, release, and support, and I write the code that ships.",
+      "I take products from concept through design, test, release, and support. At Watania I build Klu, an AI platform that connects customers with professionals.",
     achievements: [
+      "Build Klu, an AI platform connecting customers with professionals",
       "Run the lifecycle: concept, design, test, release, and support",
       "Turn a specific requirement into a concrete approach",
       "Write unit and UI tests to catch failures",
@@ -191,7 +204,7 @@ export const workExperience: WorkExperience[] = [
       "Design the interfaces people actually use",
       "Research mobile products and protocols worth adding",
     ],
-    technologies: ["Flutter", "Dart", "Unit Testing", "UI Testing", "Clean Code", "REST APIs"],
+    technologies: ["Flutter", "AI Agents", "OpenAI", "Firebase", "Clean Architecture", "Dart", "REST APIs"],
   },
   {
     id: 3,
