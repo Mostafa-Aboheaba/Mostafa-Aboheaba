@@ -6,6 +6,7 @@ const nextConfig = {
   output: 'export',
   basePath: basePath,
   assetPrefix: basePath,
+  transpilePackages: ['three', '@react-three/fiber'],
   images: {
     unoptimized: true,
   },

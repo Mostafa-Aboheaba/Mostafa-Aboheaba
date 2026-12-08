@@ -1,54 +1,62 @@
 export const siteConfig = {
-  googleAnalyticsId: process.env.NEXT_PUBLIC_GA_ID || "G-NBH30ZVQC9", // Add your Google Analytics ID here (e.g., "G-XXXXXXXXXX")
+  googleAnalyticsId: process.env.NEXT_PUBLIC_GA_ID || "G-NBH30ZVQC9",
 };
 
 export const personalInfo = {
-  name: "Mostafa Aboheaba",
-  title: "Senior Mobile Software Engineer",
-  tagline: "Building exceptional mobile experiences with cutting-edge technology",
-  bio: "Passionate Senior Mobile Software Engineer with extensive experience in developing high-performance mobile applications. Specialized in cross-platform development and native mobile solutions.",
+  name: "Mostafa Khalile",
+  title: "Senior Flutter Engineer",
+  tagline: "Flutter products for schools, real estate, and everyday services.",
+  bio: "I ship Flutter products that stay in production: a school system for about 60 schools, real-estate booking in Alexandria, sandwich ordering, and service booking — through flavors, tests, CI/CD, and store release.",
   about:
-    "I am a Mobile Software Engineer specialized in building stable, scalable, business-driven mobile apps using Flutter.\n" +
-    "I focus on:\n" +
-    "• Clean Architecture & modular codebases\n" +
-    "• Advanced state management (Bloc & Riverpod)\n" +
-    "• High-performance, permission-based apps\n" +
-    "• Multi-environment setups (prod/stg/dev/test)\n" +
-    "• CI/CD pipelines using Azure DevOps & Fastlane\n" +
-    "• Secure payment integrations (Mada, HyperPay, Apple Pay, Google Pay)",
+    "I started with Angular and Ionic, learned Flutter on the job, and kept shipping cross-platform apps from Alexandria. The products sit in schools (about 60 School Everywhere accounts, later a SaaS setup), luxury-home booking with Shaety, sandwich ordering with Wichey, everyday service booking with Tech Time, salon and barber POS, maintenance workflows, and a Saudi hiring app tied to Vision 2030. I stay on the parts that keep a release standing: Clean Architecture and modular code, Bloc and Riverpod, permission-based screens, flavors for prod, staging, dev, and test, CI/CD with Azure DevOps and Fastlane, and payments with Mada, HyperPay, Apple Pay, and Google Pay.",
   location: "Alexandria, Egypt",
+  since: "September 2017",
   yearsOfExperience: "5+",
   email: "mostafa.khalile.aboheaba@gmail.com",
   github: "Mostafa-Aboheaba",
   linkedin: "mostafa-khalile",
-  whatsapp: "+201028325558", // WhatsApp phone number with country code
-  photo: "/profile-photo.png", // Path to your profile photo in the public folder
-  cv: "/Mostafa-Aboheaba.pdf", // Path to your CV PDF file in the public folder
+  whatsapp: "+201028325558",
+  photo: "/profile-photo.png",
+  cv: "/Mostafa-Aboheaba.pdf",
   stats: {
     experience: "5+",
     projects: "20+",
   },
 };
 
-export const skills = [
+export type Skill = {
+  name: string;
+  level: number;
+};
+
+export const skills: Skill[] = [
   { name: "Flutter", level: 85 },
-  { name: "Swift", level: 50 },
-  { name: "Kotlin", level: 50 },
-  { name: "TypeScript", level: 90 },
-  { name: "JavaScript", level: 95 },
   { name: "iOS Development", level: 85 },
   { name: "Android Development", level: 85 },
-  { name: "Firebase", level: 80 },
-  { name: "GraphQL", level: 70 },
   { name: "REST APIs", level: 90 },
+  { name: "Firebase", level: 80 },
   { name: "Git", level: 90 },
+  { name: "TypeScript", level: 90 },
+  { name: "JavaScript", level: 95 },
+  { name: "GraphQL", level: 70 },
+  { name: "Swift", level: 50 },
+  { name: "Kotlin", level: 50 },
+];
+
+export const releaseTools = [
+  "Bloc",
+  "Riverpod",
+  "Clean Architecture",
+  "Azure DevOps",
+  "Fastlane",
 ];
 
 export const blogPosts = [
   {
     id: 1,
     title: "كيف تخلّصت من فوضى الـ Environments… واكتشفت أقوى سر في إدارة التطبيقات؟",
-    excerpt: "تعرف على كيفية إدارة البيئات في تطبيقاتك بأسلوب مبتكر وفعال لتحسين الأداء وتقليل التكلفة.",
+    excerpt:
+      "إزاي طلعت من لخبطة الـ environments — prod و stg و dev و test — وخليت إدارة البيئات أخف على الأداء والتكلفة.",
     date: "November 17, 2025",
     readTime: "10 min read",
     category: "Flutter Flavors",
@@ -57,68 +65,95 @@ export const blogPosts = [
   {
     id: 2,
     title: "عشان أهم من الشغل تظبيط الشغل",
-    excerpt: "تعالى أقولك على خطوات مهمة وتخليك مرتاح فأى مشروع ومع أى تيم لو عملتها مع كل feature تشتغل عليها هترتاح جدا عشان زى ماللى قبلنا قالوا ",
+    excerpt: "خطوات تمشي عليها مع كل feature عشان تفضل مرتاح في أي مشروع ومع أي تيم.",
     date: "February 20, 2025",
     readTime: "8 min read",
-    category: "Work Methodology & Best Practices",
-    url: "#https://www.linkedin.com/pulse/%D8%B9%D8%B4%D8%A7%D9%86-%D8%A3%D9%87%D9%85-%D9%85%D9%86-%D8%A7%D9%84%D8%B4%D8%BA%D9%84-%D8%AA%D8%B8%D8%A8%D9%8A%D8%B7-mostafa-aboheaba-mirrf/",
-  },
-  {
-    id: 3,
-    title: "Building Scalable Mobile Architecture Patterns",
-    excerpt: "Explore architectural patterns that help build maintainable and scalable mobile applications.",
-    date: "2024-03-10",
-    readTime: "10 min read",
-    category: "Architecture",
-    url: "#",
-  },
-  {
-    id: 4,
-    title: "Mastering State Management in Mobile Apps",
-    excerpt: "A deep dive into state management solutions for modern mobile applications.",
-    date: "2024-04-05",
-    readTime: "7 min read",
-    category: "State Management",
-    url: "#",
+    category: "تظبيط الشغل",
+    url: "https://www.linkedin.com/pulse/%D8%B9%D8%B4%D8%A7%D9%86-%D8%A3%D9%87%D9%85-%D9%85%D9%86-%D8%A7%D9%84%D8%B4%D8%BA%D9%84-%D8%AA%D8%B8%D8%A8%D9%8A%D8%B7-mostafa-aboheaba-mirrf/",
   },
 ];
 
-export const projects = [
+export type Project = {
+  id: number;
+  name: string;
+  description: string;
+  technologies: string[];
+  githubUrl: string;
+  liveUrl: string;
+  image: string;
+  linkLabel: string;
+  imageAlt: string;
+};
+
+export const projects: Project[] = [
   {
     id: 1,
-    name: "Wichey",
-    description: "The best app for selecting your lovely ingredients to eat your favorite sandwich in a few minutes. Please select the items from your home to receive the hot, juicy, and tasty sandwich from our mouse watering items (Smashed burger, Crispy chicken, yummy sauces, etc.).",
-    technologies: ["Flutter", "Dart", "Clean Architecture", "Bloc", "CI/CD", "Azure DevOps", "Fastlane", "Performance Optimization"],
-    githubUrl: "#",
-    liveUrl: "https://wichey.com/",
-    image: "/projects/wichey.png",
-  },
-  {
-    id: 2,
-    name: "Tech Time",
-    description: "Tech Time is a single booking application for everyday needs. The easiest platform to book your services from multiple places in different businesses. Book your services and save your time using technology.",
-    technologies: ["Flutter", "Dart", "Clean Architecture", "Bloc", "CI/CD", "Azure DevOps", "Fastlane", "Performance Optimization"],
-    githubUrl: "#",
-    liveUrl: "https://techtime.app/",
-    image: "/projects/tech-time.png",
-  },
-  {
-    id: 3,
-    name: "Shaety - شقتى",
-    description: "Shaety is the first and largest company specialized in reselling luxury residential units in Alexandria. A real estate management and booking application that allows users to browse properties, filter by multiple criteria, add favorites, compare properties, and seamlessly discover properties with integrated Google Maps, location services, and payment gateways.",
-    technologies: ["Flutter", "Dart", "Clean Architecture", "Bloc", "Google Maps", "Payment Gateways", "Location Services", "REST APIs", "Permission-based Access Control"],
-    githubUrl: "#",
-    liveUrl: "https://apps.apple.com/us/app/shaety-%D8%B4%D9%82%D8%AA%D9%89/id6474905739",
-    image: "/projects/shaety.png",
-  },
-  {
-    id: 4,
     name: "SchoolEveryWhere",
-    description: "A massive web-based school management system that improves the way schools are managed. A complete school solution that facilitates and enhances day-to-day operations, supporting multiple education systems (American, British, National, etc.). Features flexible scheduling, real-time communication, and multi-language support (Arabic, English, French, German). Serves 60+ schools with a scalable SaaS architecture.",
-    technologies: ["Flutter", "Dart", "SaaS", "Flutter Flavors", "Android Build Variants", "iOS Schemes", "CI/CD", "Azure DevOps", "Fastlane", "TDD", "CLI Tools", "Real-time Chat", "Voice Recording"],
+    description:
+      "School Everywhere is the Flutter school product I took to SaaS. It serves 60+ schools on American, British, and National systems, in Arabic, English, French, and German, with flexible scheduling, real-time chat, and voice recording. Flavors, Android variants, iOS schemes, a CLI for new accounts, TDD, and CI/CD on Azure DevOps and Fastlane.",
+    technologies: [
+      "Flutter",
+      "Dart",
+      "SaaS",
+      "Flutter Flavors",
+      "Android Build Variants",
+      "iOS Schemes",
+      "CI/CD",
+      "Azure DevOps",
+      "Fastlane",
+      "TDD",
+      "CLI Tools",
+      "Real-time Chat",
+      "Voice Recording",
+    ],
     githubUrl: "#",
     liveUrl: "https://play.google.com/store/apps/developer?id=widehorizons&hl=en_US&gl=US",
     image: "/projects/school-everywhere.png",
+    linkLabel: "Play Store",
+    imageAlt: "School Everywhere school app",
+  },
+  {
+    id: 2,
+    name: "Shaety",
+    description:
+      "Flutter app (Android and iOS) for Shaety, a luxury-home resale company in Alexandria. People browse, filter, save, and compare homes, with Google Maps, location, payment gateways, and screens driven by role and API permissions.",
+    technologies: [
+      "Flutter",
+      "Dart",
+      "Google Maps",
+      "Payment Gateways",
+      "Location Services",
+      "REST APIs",
+      "Permission-based Access Control",
+    ],
+    githubUrl: "#",
+    liveUrl: "https://apps.apple.com/us/app/shaety-%D8%B4%D9%82%D8%AA%D9%89/id6474905739",
+    image: "/projects/shaety.png",
+    linkLabel: "App Store",
+    imageAlt: "Shaety home booking app",
+  },
+  {
+    id: 3,
+    name: "Wichey",
+    description:
+      "People choose ingredients and order the sandwich. I built the Flutter app behind that flow.",
+    technologies: ["Flutter", "Dart", "REST APIs"],
+    githubUrl: "#",
+    liveUrl: "https://wichey.com/",
+    image: "/projects/wichey.png",
+    linkLabel: "Visit site",
+    imageAlt: "Wichey sandwich ordering app",
+  },
+  {
+    id: 4,
+    name: "Tech Time",
+    description: "One Flutter app to book everyday services from more than one business.",
+    technologies: ["Flutter", "Dart", "REST APIs"],
+    githubUrl: "#",
+    liveUrl: "https://techtime.app/",
+    image: "/projects/tech-time.png",
+    linkLabel: "Visit site",
+    imageAlt: "Tech Time service booking app",
   },
 ];
 
@@ -138,160 +173,152 @@ export interface WorkExperience {
 }
 
 export const workExperience: WorkExperience[] = [
- 
   {
     id: 2,
-    title: "Cross Platform Mobile App Developer",
-    company: "Watania KSA - El mohtawa",
+    title: "Flutter Developer",
+    company: "Watania KSA — Mohtawa",
     type: "Full-time",
     location: "Egypt",
     startDate: "September 2023",
     endDate: "Present",
-    description: "Supporting the entire application lifecycle from concept to release, producing fully functional mobile applications with clean code.",
+    description:
+      "I take mobile apps from concept through design, test, release, and support, and I write the code that ships.",
     achievements: [
-      "Support the entire application lifecycle (concept, design, test, release and support)",
-      "Produce fully functional mobile applications writing clean code",
-      "Gather specific requirements and suggest solutions",
-      "Write unit and UI tests to identify malfunctions",
-      "Troubleshoot and debug to optimize performance",
-      "Design interfaces to improve user experience",
-      "Research and suggest new mobile products, applications and protocols",
+      "Run the lifecycle: concept, design, test, release, and support",
+      "Turn a specific requirement into a concrete approach",
+      "Write unit and UI tests to catch failures",
+      "Debug and tune performance",
+      "Design the interfaces people actually use",
+      "Research mobile products and protocols worth adding",
     ],
     technologies: ["Flutter", "Dart", "Unit Testing", "UI Testing", "Clean Code", "REST APIs"],
   },
   {
     id: 3,
-    title: "Cross Platform Mobile App Developer",
+    title: "Flutter Developer",
     company: "Wide Horizons",
     type: "Part-time",
     location: "Alexandria, Egypt",
     startDate: "October 2021",
     endDate: "August 2023",
-    description: "Worked on bug fixing and maintenance of Flutter applications for school management systems, serving about 60 school accounts. Improved and added features while converting codebase to SaaS architecture.",
+    description:
+      "I took the School Everywhere Flutter app to a SaaS setup for about 60 schools: flavors, a CLI for new accounts, CI/CD, and a V2 covered by TDD.",
     achievements: [
-      "Worked on Bug fixing and Maintenance of a Flutter application for the main product school management system serving about 60 School accounts",
-      "Improved and added many features to 'School everywhere' like Chat, Voice Recording and others",
-      "Converted the Code base to be used as a SaaS with flutter flavors, android build variants, Ios Schemes and built separated CLI to handle adding new accounts",
-      "Worked on CI/CD for the new Saas to manage code quality, coverage and Automated deployment for both Android and IOS",
-      "Working on V2 of 'school everywhere' SMS & LMS which has a new UI/UX, maintained code with good coverage of TDD with SaaS concepts",
+      "Maintained the school app used by about 60 schools, and added chat and voice recording",
+      "Split accounts with Flutter flavors, Android build variants, iOS schemes, and a CLI that adds a new account",
+      "Set up CI/CD for quality, coverage, and automated Android and iOS deployment",
+      "Worked on V2 of the SMS and LMS: new UI, TDD coverage, and the same SaaS model",
     ],
     technologies: ["Flutter", "Dart", "SaaS", "CI/CD", "TDD", "Flutter Flavors", "Build Variants", "REST APIs"],
   },
   {
     id: 4,
-    title: "Cross Platform Mobile App Developer",
+    title: "Flutter Developer",
     company: "Wichey",
     type: "Part-time",
     location: "Egypt",
     startDate: "August 2022",
     endDate: "August 2023",
-    description: "Developed Wichey app, the best app for selecting ingredients to create your favorite sandwich in a few minutes.",
-    achievements: [
-      "Developed Wichey app for selecting ingredients to create favorite sandwiches",
-      "Implemented user-friendly interface for ingredient selection",
-      "Created seamless ordering experience for customers",
-    ],
+    description: "I built the Wichey Flutter app: people pick ingredients and order the sandwich.",
+    achievements: ["Shipped the ingredient picker and the order flow"],
     technologies: ["Flutter", "Dart", "Mobile Development", "REST APIs"],
   },
   {
     id: 1,
-    title: "Cross Platform Mobile App Developer",
+    title: "Flutter Developer",
     company: "Shaety - شقتي",
     type: "Part-time",
     location: "Egypt",
     startDate: "August 2022",
     endDate: "August 2023",
-    description: "Developed a real estate management and booking application using Flutter for both Android and iOS platforms.",
+    description:
+      "I built Shaety’s Flutter app for Android and iOS so people can browse and book homes, with screens that follow role and API permissions.",
     achievements: [
-      "Developed a real estate management and booking application using Flutter for both Android and iOS",
-      "Implemented permission-based access control and dynamic UI rendering based on user roles and API-driven permissions",
-      "Integrated Google Maps, location services, and payment gateways for seamless property discovery and transactions",
+      "Shipped the Android and iOS app for browsing and booking homes",
+      "Rendered the UI from role and API permissions",
+      "Integrated Google Maps, location, and payment gateways",
     ],
     technologies: ["Flutter", "Dart", "Google Maps", "Payment Gateways", "REST APIs", "Location Services"],
   },
   {
     id: 5,
-    title: "Cross Platform Mobile App Developer",
+    title: "Flutter Developer",
     company: "Con-Point",
     type: "Full-time",
     location: "KSA",
     startDate: "March 2022",
     endDate: "June 2022",
-    description: "Involved in developing Beauty Point and Shave Point applications, which are point of sale systems for beauty salons and barber shops with vendor dashboard apps and client booking apps.",
+    description:
+      "I worked on Beauty Point and Shave Point, point-of-sale systems for salons and barber shops. Each one has a vendor dashboard and a client booking app.",
     achievements: [
-      "Involved in Beauty Point Application which is a Beauty salons point of sale system with a vendor dashboard app and a client booking app",
-      "Involved in Shave Point Application which is a Barber shops point of sale system with a vendor dashboard app and a client booking app",
-      "Responsible for Applications Stores accounts Management for both Android and IOS deployment for Most applications",
-      "Working on Increasing Coverage of code TDD and Working on setting CI/CD and crash analysis for all Project Repositories",
+      "Beauty Point: salon POS, vendor dashboard, and client booking",
+      "Shave Point: barber POS, vendor dashboard, and client booking",
+      "Managed Play Store and App Store accounts for most of the apps",
+      "Raised TDD coverage and set up CI/CD and crash analysis across the repos",
     ],
     technologies: ["Flutter", "Dart", "TDD", "CI/CD", "Crash Analysis", "App Store Management", "REST APIs"],
   },
   {
     id: 6,
-    title: "Cross Platform Mobile App Developer",
+    title: "Flutter Developer",
     company: "TechTime",
     type: "Full-time",
     location: "Alexandria, Egypt",
     startDate: "February 2021",
     endDate: "March 2022",
-    description: "Developed Tech Time app which is a single booking application for everyday needs using Flutter.",
-    achievements: [
-      "Developed Tech Time app which is a single booking application for everyday needs using Flutter",
-      "Worked full-time from February 2021 to August 2021",
-      "Continued part-time from August 2021 to March 2022",
-    ],
+    description:
+      "I built Tech Time in Flutter, one app to book everyday services from more than one business. Full-time from February to August 2021, then part-time through March 2022.",
+    achievements: ["Shipped the booking app in Flutter"],
     technologies: ["Flutter", "Dart", "Mobile Development", "REST APIs"],
   },
   {
     id: 7,
-    title: "Part Time Cross Platform Mobile App Developer",
+    title: "Flutter Developer",
     company: "Q-Vision",
     type: "Part-time",
     location: "Alexandria, Egypt",
     startDate: "September 2020",
     endDate: "November 2020",
-    description: "Led a software development team to develop a Hiring Mobile application based on KSA and 2030 vision.",
+    description:
+      "I led a team on a hiring app shaped around Saudi Vision 2030, and I consulted on the Roaya Al Mustaqbal government app.",
     achievements: [
-      "Lead a software development team to develop a Hiring Mobile application based on KSA and 2030 vision",
-      "Participated and consulted in roaya-al Mustaqbal ksa Governmental mobile app for vision 2030 hiring system using Flutter",
+      "Led the team building the Vision 2030 hiring app",
+      "Consulted on Roaya Al Mustaqbal, the government hiring app, in Flutter",
     ],
     technologies: ["Flutter", "Dart", "Team Leadership", "Government Projects", "REST APIs"],
   },
   {
     id: 8,
-    title: "Cross Platform Mobile App Developer",
+    title: "Flutter Developer",
     company: "Vid Egypt (Inspia)",
     type: "Full-time",
     location: "Alexandria, Egypt",
     startDate: "March 2019",
     endDate: "March 2020",
-    description: "Learned Dart syntax and Flutter framework in a week and started working on company projects, developing various Flutter mobile applications.",
+    description:
+      "I learned Dart and Flutter in a week, then shipped workforce, commerce, and clinical apps for the company.",
     achievements: [
-      "Learned Dart syntax and Flutter framework in a week and started working on company projects",
-      "Developed a Flutter mobile application that allows technicians to Make actions on assigned tasks for them and to facilitate workflow (Upkeep KSA)",
-      "Participated in Flutter mobile application that allows the owner of a maintenance company to follow the workflow of his company and technicians (Upkeep KSA)",
-      "Participated in Flutter E-commerce mobile application that allows to buy and sell handicrafts products",
-      "Developed Flutter mobile application that controls Egypt orthodontists Society meetings, journals and doctor information and their clinics (EOS)",
+      "Built the Upkeep KSA app technicians use to act on assigned tasks",
+      "Joined the Upkeep KSA app owners use to follow technicians and the company workflow",
+      "Joined a Flutter shop for buying and selling handicrafts",
+      "Built the EOS app for Egypt Orthodontists Society meetings, journals, doctors, and clinics",
     ],
     technologies: ["Flutter", "Dart", "E-commerce", "Mobile Development", "REST APIs"],
   },
   {
     id: 9,
-    title: "Front End Developer & Cross Platform Mobile App Developer",
+    title: "Front-end & Ionic Developer",
     company: "Sourcya",
     type: "Full-time",
     location: "Egypt",
     startDate: "September 2017",
     endDate: "December 2018",
-    description: "Started internship to improve skills and help colleagues. Worked on web applications and Hybrid mobile applications using Angular 5 and Ionic 3.",
+    description: "I joined as an intern and worked on web and hybrid apps with Angular 5 and Ionic 3.",
     achievements: [
-      "Started My Internship to Improve my skills and help my other colleagues",
-      "Worked on web applications and Hybrid mobile applications using Angular 5 and Ionic 3",
-      "Developed an indoor tool to manage work log Integrated with our jira server and using Pomodoro technique (Outa) an Ionic mobile application",
-      "Developed an Ionic mobile application for a logistic services Company based on KSA called Glencee",
-      "Participated in a fleet management system web based application using google maps traccar open source API and Angular called Nabtrack",
+      "Built Outa, an Ionic work-log app tied to the Jira server and using Pomodoro",
+      "Built Glencee, an Ionic app for a logistics company in KSA",
+      "Joined Nabtrack, a fleet web app using Google Maps and the Traccar API",
     ],
     technologies: ["Angular 5", "Ionic 3", "JavaScript", "TypeScript", "Google Maps", "REST APIs", "Jira Integration"],
   },
 ];
-

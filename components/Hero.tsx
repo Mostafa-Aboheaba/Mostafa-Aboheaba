@@ -1,11 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import { personalInfo } from "@/data/config";
-import { ArrowDown, ArrowUp, Github, Linkedin, MessageCircle, Mail } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowDown, Download, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { motion } from "framer-motion";
 import { getAssetPath } from "@/utils/paths";
 import { trackSocialClick, trackCVDownload, trackNavigation } from "@/utils/analytics";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
+
+const HeroScene = dynamic(
+  () => import("./HeroScene").then((mod) => mod.HeroScene),
+  { ssr: false }
+);
 
 const socialLinks = [
   {
@@ -21,7 +28,7 @@ const socialLinks = [
   {
     name: "WhatsApp",
     icon: MessageCircle,
-    url: `https://wa.me/${personalInfo.whatsapp.replace(/[^0-9]/g, '')}`,
+    url: `https://wa.me/${personalInfo.whatsapp.replace(/[^0-9]/g, "")}`,
   },
   {
     name: "Email",
@@ -30,345 +37,197 @@ const socialLinks = [
   },
 ];
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export const Hero = () => {
   const [imageError, setImageError] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
-  const [showFab, setShowFab] = useState(true);
+  const reducedMotion = usePrefersReducedMotion();
+  const [givenName, ...restName] = personalInfo.name.split(" ");
+  const familyName = restName.join(" ");
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setScrollY(currentScrollY);
-      // Show FAB when at top (scroll down) or scrolled significantly (scroll to top)
-      // Hide in middle sections for cleaner UI
-      setShowFab(currentScrollY < 100 || currentScrollY > 500);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleScrollAction = () => {
-    if (scrollY > 300) {
-      // Scroll to top if scrolled down
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      // Scroll to about section if at top
-      const element = document.querySelector("#about");
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }
+  const handleScrollToAbout = () => {
+    document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const getInitials = () => {
-    return personalInfo.name
+  const getInitials = () =>
+    personalInfo.name
       .split(" ")
-      .map((n) => n[0])
+      .map((part) => part[0])
       .join("")
       .toUpperCase();
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
 
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center bg-white dark:bg-black px-4 sm:px-6 lg:px-8 pt-20 relative overflow-hidden"
+      className="relative overflow-hidden px-5 pb-16 pt-28 sm:px-6 lg:px-8 lg:pb-24 lg:pt-32"
     >
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute top-0 left-0 w-96 h-96 bg-orange-500 rounded-full mix-blend-soft-light filter blur-3xl opacity-10 dark:opacity-20"
-          animate={{
-            scale: [1, 1.2, 1],
-            x: [0, 50, 0],
-            y: [0, 50, 0],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-0 right-0 w-96 h-96 bg-yellow-500 rounded-full mix-blend-soft-light filter blur-3xl opacity-10 dark:opacity-15"
-          animate={{
-            scale: [1, 1.3, 1],
-            x: [0, -50, 0],
-            y: [0, -30, 0],
-          }}
-          transition={{
-            duration: 25,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      </div>
-
-      <motion.div
-        className="max-w-7xl mx-auto w-full relative z-10"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          {/* Left Side - Content */}
-          <div className="space-y-6">
-            <motion.p
-              className="text-lg sm:text-xl text-gray-600 dark:text-gray-400"
-              variants={itemVariants}
-            >
-              Hi I am
-            </motion.p>
-
-            <motion.h1
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
-              variants={itemVariants}
-            >
-              <span className="bg-gradient-to-r from-orange-500 to-yellow-500 dark:from-orange-400 dark:to-yellow-400 bg-clip-text text-transparent">
-                {personalInfo.name.split(" ")[0]}
-              </span>{" "}
-              <span className="text-gray-900 dark:text-white">
-                {personalInfo.name.split(" ").slice(1).join(" ")}
-              </span>
-            </motion.h1>
-
-            <motion.h2
-              className="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-700 dark:text-gray-300"
-              variants={itemVariants}
-            >
-              {personalInfo.title}
-            </motion.h2>
-
-            {/* Description */}
-            <motion.p
-              className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl"
-              variants={itemVariants}
-            >
-              {personalInfo.bio}
-            </motion.p>
-
-            {/* Social Media Icons */}
-            <motion.div
-              className="flex gap-4"
-              variants={itemVariants}
-            >
-              {socialLinks.map((social, index) => {
-                const Icon = social.icon;
-                const handleSocialClick = () => {
-                  const platformName = social.name.toLowerCase().replace(/\s+/g, "_");
-                  trackSocialClick(platformName, social.url);
-                };
-                return (
-                  <motion.a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={handleSocialClick}
-                    className="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all duration-300"
-                    tabIndex={0}
-                    aria-label={social.name}
-                    whileHover={{ scale: 1.1, y: -3 }}
-                    whileTap={{ scale: 0.95 }}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 + index * 0.1 }}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </motion.a>
-                );
-              })}
-            </motion.div>
-
-            {/* Action Buttons */}
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 pt-4"
-              variants={itemVariants}
-            >
-              <motion.a
-                href={getAssetPath(personalInfo.cv)}
-                download="Mostafa_Aboheaba_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={trackCVDownload}
-                className="px-8 py-4 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white rounded-lg font-semibold text-lg shadow-lg shadow-orange-500/50 text-center flex items-center justify-center gap-2"
-                tabIndex={0}
-                aria-label="Download CV"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400, damping: 17 }}
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                Download CV
-              </motion.a>
-              <motion.a
-                href="#projects"
-                onClick={() => trackNavigation("projects")}
-                className="px-8 py-4 bg-gray-800 dark:bg-gray-900 hover:bg-gray-700 dark:hover:bg-gray-800 text-white rounded-lg font-semibold text-lg text-center border border-gray-700 dark:border-gray-700"
-                tabIndex={0}
-                aria-label="View Projects"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400, damping: 17 }}
-              >
-                View Projects
-              </motion.a>
-            </motion.div>
-
-            {/* Statistics Section */}
-            <motion.div
-              className="grid grid-cols-3 gap-4 pt-8"
-              variants={itemVariants}
-            >
-              <motion.div
-                className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 text-center"
-                whileHover={{ y: -5, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <div className="text-3xl font-bold text-orange-500 dark:text-orange-400 mb-1">
-                  {personalInfo.stats.experience}
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                  Experiences
-                </div>
-              </motion.div>
-              <motion.div
-                className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 text-center"
-                whileHover={{ y: -5, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <div className="text-3xl font-bold text-orange-500 dark:text-orange-400 mb-1">
-                  {personalInfo.stats.projects}
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                  Project done
-                </div>
-              </motion.div>
-              {/* <motion.div
-                className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 text-center"
-                whileHover={{ y: -5, scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <div className="text-3xl font-bold text-orange-500 dark:text-orange-400 mb-1">
-                  {personalInfo.stats.clients}
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                  Happy Clients
-                </div>
-              </motion.div> */}
-            </motion.div>
-          </div>
-
-          {/* Right Side - Circular Avatar with Gradient Ring */}
-          <motion.div
-            className="flex items-center justify-center lg:justify-end relative py-8 lg:py-0"
-            variants={itemVariants}
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] lg:gap-8">
+        <div>
+          <motion.p
+            className="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent"
+            initial={reducedMotion ? false : { y: 10 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.6, ease }}
           >
-            <motion.div
-              className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96"
-              whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              {/* Animated Gradient Ring */}
-              <motion.div
-                className="absolute inset-0 rounded-full"
-                style={{
-                  background: "conic-gradient(from 0deg, #f97316, #eab308, #f97316)",
-                  padding: "4px",
-                }}
-                animate={{ rotate: 360 }}
-                transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-              >
-                <div className="w-full h-full rounded-full bg-white dark:bg-black" />
-              </motion.div>
+            {personalInfo.location}
+          </motion.p>
 
-              {/* Circular Photo */}
-              <div className="absolute inset-0 rounded-full overflow-hidden" style={{ padding: "4px" }}>
-                {imageError ? (
-                  <motion.div
-                    className="w-full h-full rounded-full bg-gradient-to-br from-orange-400 to-yellow-400 dark:from-orange-500 dark:to-yellow-500 flex items-center justify-center shadow-2xl"
-                    initial={{ scale: 1.1 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <span className="text-white text-4xl lg:text-5xl font-bold">
-                      {getInitials()}
-                    </span>
-                  </motion.div>
-                ) : (
-                  <motion.img
-                    src={getAssetPath(personalInfo.photo || "/profile-photo.png")}
-                    alt={personalInfo.name}
-                    className="w-full h-full rounded-full object-cover"
-                    initial={{ scale: 1.1 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    whileHover={{ scale: 1.05 }}
-                    onError={() => setImageError(true)}
-                  />
-                )}
-              </div>
-            </motion.div>
+          <h1 className="font-display text-[clamp(3.4rem,9vw,7.4rem)] leading-[0.88] tracking-[-0.045em] text-fg">
+            <motion.span
+              className="block"
+              initial={reducedMotion ? false : { y: 22 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.75, ease }}
+            >
+              {givenName}
+            </motion.span>
+            <motion.span
+              className="block italic text-fg/90"
+              initial={reducedMotion ? false : { y: 22 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.75, delay: 0.08, ease }}
+            >
+              {familyName}
+            </motion.span>
+          </h1>
+
+          <motion.p
+            className="mt-6 text-lg text-fg sm:text-xl"
+            initial={reducedMotion ? false : { y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, delay: 0.16, ease }}
+          >
+            {personalInfo.title}
+          </motion.p>
+
+          <motion.p
+            className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            initial={reducedMotion ? false : { y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, delay: 0.24, ease }}
+          >
+            {personalInfo.bio}
+          </motion.p>
+
+          <motion.div
+            className="mt-8 flex gap-3"
+            initial={reducedMotion ? false : { y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, delay: 0.32, ease }}
+          >
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+              const handleSocialClick = () => {
+                trackSocialClick(social.name.toLowerCase().replace(/\s+/g, "_"), social.url);
+              };
+              return (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleSocialClick}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-fg transition-colors duration-300 hover:border-accent hover:text-accent"
+                  aria-label={social.name}
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              );
+            })}
           </motion.div>
+
+          <motion.div
+            className="mt-8 flex flex-col gap-3 sm:flex-row"
+            initial={reducedMotion ? false : { y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, delay: 0.4, ease }}
+          >
+            <a
+              href={getAssetPath(personalInfo.cv)}
+              download="Mostafa_Aboheaba_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackCVDownload}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg transition-transform duration-300 hover:-translate-y-0.5"
+              aria-label="Download CV"
+            >
+              <Download className="h-4 w-4" />
+              Download CV
+            </a>
+            <a
+              href="#projects"
+              onClick={() => trackNavigation("projects")}
+              className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-fg transition-colors duration-300 hover:border-accent hover:text-accent"
+              aria-label="View Projects"
+            >
+              View Projects
+            </a>
+          </motion.div>
+
+          <motion.dl
+            className="mt-10 grid max-w-sm grid-cols-2 gap-6 border-t border-line pt-6"
+            initial={reducedMotion ? false : { y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, delay: 0.48, ease }}
+          >
+            <div>
+              <dd className="font-display text-4xl tracking-[-0.03em] text-fg">
+                {personalInfo.stats.experience}
+              </dd>
+              <dt className="mt-1 text-sm text-muted">Years</dt>
+            </div>
+            <div>
+              <dd className="font-display text-4xl tracking-[-0.03em] text-fg">
+                {personalInfo.stats.projects}
+              </dd>
+              <dt className="mt-1 text-sm text-muted">Products</dt>
+            </div>
+          </motion.dl>
         </div>
 
-        {/* Floating Action Button (FAB) */}
-        <AnimatePresence>
-          {showFab && (
-            <motion.button
-              onClick={handleScrollAction}
-              className="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white shadow-lg shadow-orange-500/50 flex items-center justify-center transition-all duration-300"
-              aria-label={scrollY > 300 ? "Scroll to top" : "Scroll to about section"}
-              tabIndex={0}
-              initial={{ opacity: 0, scale: 0, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0, y: 20 }}
-              whileHover={{ scale: 1.1, y: -5 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{
-                type: "spring",
-                stiffness: 300,
-                damping: 20,
-              }}
-            >
-              {scrollY > 300 ? (
-                <ArrowUp className="w-6 h-6" />
+          <motion.div
+            className="relative mx-auto mt-4 h-[360px] w-full max-w-md lg:mt-0 lg:h-[540px]"
+          initial={reducedMotion ? false : { y: 16 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.9, delay: 0.15, ease }}
+        >
+          <div
+            className="pointer-events-none absolute inset-0"
+            aria-hidden="true"
+          >
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--accent-soft),transparent_62%)]" />
+            <HeroScene reducedMotion={reducedMotion} />
+          </div>
+          <div className="absolute inset-0 flex items-start justify-center pt-2 lg:items-center lg:pt-0">
+            <div className="relative aspect-square w-[min(78%,300px)] overflow-hidden rounded-[1.7rem] bg-[#14110e] shadow-plate ring-1 ring-white/10">
+              {imageError ? (
+                <div className="flex h-full w-full items-center justify-center font-display text-5xl text-[#f3eee6]">
+                  {getInitials()}
+                </div>
               ) : (
-                <ArrowDown className="w-6 h-6" />
+                <img
+                  src={getAssetPath(personalInfo.photo)}
+                  alt={`Portrait of ${personalInfo.name}`}
+                  className="h-full w-full object-contain object-bottom"
+                  onError={() => setImageError(true)}
+                />
               )}
-            </motion.button>
-          )}
-        </AnimatePresence>
-      </motion.div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="mx-auto mt-10 flex max-w-6xl justify-start lg:mt-6">
+        <button
+          type="button"
+          onClick={handleScrollToAbout}
+          className="inline-flex items-center gap-3 text-sm text-muted transition-colors hover:text-fg"
+          aria-label="Scroll to about section"
+        >
+          <ArrowDown className="h-4 w-4" />
+          About
+        </button>
+      </div>
     </section>
   );
 };
