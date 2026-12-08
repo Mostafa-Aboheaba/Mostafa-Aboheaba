@@ -27,7 +27,7 @@ const arabic = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   title: "Mostafa Aboheaba — Software Engineer, Alexandria",
   description:
-    "Software for schools, real estate, food ordering, service booking, and Klu — salon booking and the business app behind it. Alexandria, Egypt.",
+    "Software for schools, Shaety property search, food ordering, service booking, and Klu. Alexandria, Egypt.",
 };
 
 export default function RootLayout({

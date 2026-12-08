@@ -33,7 +33,7 @@ export const Projects = () => {
         <SectionHeading
           index="05"
           title="Featured Projects"
-          lede="Klu for customers and salons, then schools, homes, sandwiches, and bookings."
+          lede="Klu for customers and salons, then schools, property, sandwiches, and bookings."
         />
 
         <div className="flex flex-col gap-8">

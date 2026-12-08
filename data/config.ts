@@ -6,9 +6,9 @@ export const personalInfo = {
   name: "Mostafa Aboheaba",
   title: "Software Engineer",
   tagline: "Software for schools, real estate, everyday services, and Klu.",
-  bio: "I ship software that stays in production: a school system for about 60 schools, real-estate booking in Alexandria, sandwich ordering, service booking, and Klu for salons and the businesses that run them — through flavors, tests, CI/CD, and release.",
+  bio: "I ship software that stays in production: a school system for about 60 schools, property search with Shaety, sandwich ordering, service booking, and Klu for salons and the businesses that run them — through flavors, tests, CI/CD, and release.",
   about:
-    "I started with Angular and Ionic, learned Flutter on the job, and kept shipping software from Alexandria. The products sit in schools (about 60 School Everywhere accounts, later a SaaS setup), luxury-home booking with Shaety, sandwich ordering with Wichey, everyday service booking with Tech Time, salon and barber POS, maintenance workflows, a Saudi hiring app tied to Vision 2030, and Klu at Watania, where people book salons, spas, classes, and other services, and the business app covers appointments, staff, customers, and payments. I stay on the parts that keep a release standing: Clean Architecture and modular code, Bloc and Riverpod, permission-based screens, flavors for prod, staging, dev, and test, CI/CD with Azure DevOps and Fastlane, and payments with Mada, HyperPay, Apple Pay, and Google Pay.",
+    "I started with Angular and Ionic, learned Flutter on the job, and kept shipping software from Alexandria. The products sit in schools (about 60 School Everywhere accounts, later a SaaS setup), property search with Shaety, for apartments, villas, and chalets across Alexandria, the coast, and Egypt, sandwich ordering with Wichey, everyday service booking with Tech Time, salon and barber POS, maintenance workflows, a Saudi hiring app tied to Vision 2030, and Klu at Watania, where people book salons, spas, classes, and other services, and the business app covers appointments, staff, customers, and payments. I stay on the parts that keep a release standing: Clean Architecture and modular code, Bloc and Riverpod, permission-based screens, flavors for prod, staging, dev, and test, CI/CD with Azure DevOps and Fastlane, and payments with Mada, HyperPay, Apple Pay, and Google Pay.",
   location: "Alexandria, Egypt",
   since: "September 2017",
   yearsOfExperience: "7+",
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     id: 2,
     name: "Shaety",
     description:
-      "Flutter app (Android and iOS) for Shaety, a luxury-home resale company in Alexandria. People browse, filter, save, and compare homes, with Google Maps, location, payment gateways, and screens driven by role and API permissions.",
+      "Shaety is a real estate platform for apartments, villas, chalets, and compounds, for sale and for rent, across Alexandria, the coast, and Egypt. I built the Flutter app for Android and iOS: search, maps, payments, and screens driven by role and API permissions.",
     technologies: [
       "Flutter",
       "Dart",
@@ -156,10 +156,17 @@ export const projects: Project[] = [
       "Permission-based Access Control",
     ],
     githubUrl: "#",
-    liveUrl: "https://apps.apple.com/us/app/shaety-%D8%B4%D9%82%D8%AA%D9%89/id6474905739",
-    image: "/projects/shaety.png",
-    linkLabel: "App Store",
-    imageAlt: "Shaety home booking app",
+    liveUrl: "https://shaety.com/",
+    image: "/projects/shaety.jpg",
+    linkLabel: "Visit site",
+    imageAlt: "Shaety property search",
+    links: [
+      { label: "Visit site", href: "https://shaety.com/" },
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/us/app/shaety-%D8%B4%D9%82%D8%AA%D9%89/id6474905739",
+      },
+    ],
   },
   {
     id: 3,
@@ -256,15 +263,15 @@ export const workExperience: WorkExperience[] = [
   {
     id: 1,
     title: "Flutter Developer",
-    company: "Shaety - شقتي",
+    company: "Shaety — شقتي",
     type: "Part-time",
     location: "Egypt",
     startDate: "August 2022",
     endDate: "August 2023",
     description:
-      "I built Shaety’s Flutter app for Android and iOS so people can browse and book homes, with screens that follow role and API permissions.",
+      "I built Shaety’s Flutter app for Android and iOS. People search apartments, villas, chalets, and compounds for sale or rent, with screens that follow role and API permissions.",
     achievements: [
-      "Shipped the Android and iOS app for browsing and booking homes",
+      "Shipped the Android and iOS app for searching properties for sale and rent",
       "Rendered the UI from role and API permissions",
       "Integrated Google Maps, location, and payment gateways",
     ],
