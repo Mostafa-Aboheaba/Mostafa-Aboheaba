@@ -4,6 +4,7 @@ import { projects } from "@/data/config";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { AnimatedCard } from "./AnimatedCard";
+import { ProjectReel } from "./ProjectReel";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { getAssetPath } from "@/utils/paths";
@@ -44,17 +45,20 @@ export const Projects = () => {
               (project.liveUrl && project.liveUrl !== "#"
                 ? [{ label: project.linkLabel, href: project.liveUrl }]
                 : []);
+            const frames = project.screenshots?.filter(Boolean) ?? [];
             return (
               <AnimatedCard key={project.id} delay={index * 0.06}>
                 <article className="grid overflow-hidden rounded-[1.4rem] border border-line bg-elevated md:grid-cols-2">
                   <motion.div
-                    className={`relative min-h-[240px] bg-bg md:min-h-[320px] ${
-                      imageFirst ? "md:order-1" : "md:order-2"
-                    }`}
+                    className={`relative bg-bg ${
+                      frames.length > 0 ? "min-h-[460px] md:min-h-[540px]" : "min-h-[240px] md:min-h-[320px]"
+                    } ${imageFirst ? "md:order-1" : "md:order-2"}`}
                     whileHover={{ scale: 1.015 }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {project.image ? (
+                    {frames.length > 0 ? (
+                      <ProjectReel name={project.name} frames={frames} />
+                    ) : project.image ? (
                       <Image
                         src={getAssetPath(project.image)}
                         alt={project.imageAlt}

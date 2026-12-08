@@ -89,6 +89,7 @@ export type Project = {
   linkLabel: string;
   imageAlt: string;
   links?: ProjectLink[];
+  screenshots?: string[];
 };
 
 export const projects: Project[] = [
@@ -103,6 +104,12 @@ export const projects: Project[] = [
     image: "/projects/klu.png",
     linkLabel: "Visit site",
     imageAlt: "KLU app icon",
+    screenshots: [
+      "/projects/reels/klu/01.jpg",
+      "/projects/reels/klu/02.jpg",
+      "/projects/reels/klu/03.jpg",
+      "/projects/reels/klu/04.jpg",
+    ],
     links: [
       { label: "Visit site", href: "https://klu.com.sa/" },
       {
@@ -140,6 +147,7 @@ export const projects: Project[] = [
     image: "/projects/school-everywhere.png",
     linkLabel: "Play Store",
     imageAlt: "School Everywhere school app",
+    screenshots: ["/projects/school-everywhere.png"],
   },
   {
     id: 2,
@@ -160,6 +168,12 @@ export const projects: Project[] = [
     image: "/projects/shaety.jpg",
     linkLabel: "Visit site",
     imageAlt: "Shaety property search",
+    screenshots: [
+      "/projects/shaety.jpg",
+      "/projects/reels/shaety/01.jpg",
+      "/projects/reels/shaety/02.jpg",
+      "/projects/reels/shaety/03.jpg",
+    ],
     links: [
       { label: "Visit site", href: "https://shaety.com/" },
       {
@@ -172,13 +186,31 @@ export const projects: Project[] = [
     id: 3,
     name: "Wichey",
     description:
-      "People choose ingredients and order the sandwich. I built the Flutter app behind that flow.",
+      "People choose ingredients and order the sandwich. The app covers dine-in, pickup, and delivery, and they can track the order. I built the Flutter app behind that flow.",
     technologies: ["Flutter", "Dart", "REST APIs"],
     githubUrl: "#",
     liveUrl: "https://wichey.io/",
     image: "/projects/wichey.png",
     linkLabel: "Visit site",
     imageAlt: "Wichey sandwich ordering app",
+    screenshots: [
+      "/projects/reels/wichey/01.jpg",
+      "/projects/reels/wichey/02.jpg",
+      "/projects/reels/wichey/03.jpg",
+      "/projects/reels/wichey/04.jpg",
+      "/projects/reels/wichey/05.jpg",
+    ],
+    links: [
+      { label: "Visit site", href: "https://wichey.io/" },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.wichey.Wichey",
+      },
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/eg/app/wichey/id1644143528",
+      },
+    ],
   },
   {
     id: 4,
@@ -190,6 +222,7 @@ export const projects: Project[] = [
     image: "/projects/tech-time.png",
     linkLabel: "Visit site",
     imageAlt: "Tech Time service booking app",
+    screenshots: ["/projects/tech-time.png"],
   },
 ];
 
