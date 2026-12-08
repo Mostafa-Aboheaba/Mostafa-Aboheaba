@@ -6,9 +6,9 @@ export const personalInfo = {
   name: "Mostafa Aboheaba",
   title: "Software Engineer",
   tagline: "Software for schools, real estate, everyday services, and Klu.",
-  bio: "I ship software that stays in production: a school system for about 60 schools, real-estate booking in Alexandria, sandwich ordering, service booking, and Klu — through flavors, tests, CI/CD, and release.",
+  bio: "I ship software that stays in production: a school system for about 60 schools, real-estate booking in Alexandria, sandwich ordering, service booking, and Klu for salons and the businesses that run them — through flavors, tests, CI/CD, and release.",
   about:
-    "I started with Angular and Ionic, learned Flutter on the job, and kept shipping software from Alexandria. The products sit in schools (about 60 School Everywhere accounts, later a SaaS setup), luxury-home booking with Shaety, sandwich ordering with Wichey, everyday service booking with Tech Time, salon and barber POS, maintenance workflows, a Saudi hiring app tied to Vision 2030, and Klu at Watania, an AI platform that connects customers with professionals. I stay on the parts that keep a release standing: Clean Architecture and modular code, Bloc and Riverpod, permission-based screens, flavors for prod, staging, dev, and test, CI/CD with Azure DevOps and Fastlane, and payments with Mada, HyperPay, Apple Pay, and Google Pay.",
+    "I started with Angular and Ionic, learned Flutter on the job, and kept shipping software from Alexandria. The products sit in schools (about 60 School Everywhere accounts, later a SaaS setup), luxury-home booking with Shaety, sandwich ordering with Wichey, everyday service booking with Tech Time, salon and barber POS, maintenance workflows, a Saudi hiring app tied to Vision 2030, and Klu at Watania, where people book salons, spas, classes, and other services, and the business app covers appointments, staff, customers, and payments. I stay on the parts that keep a release standing: Clean Architecture and modular code, Bloc and Riverpod, permission-based screens, flavors for prod, staging, dev, and test, CI/CD with Azure DevOps and Fastlane, and payments with Mada, HyperPay, Apple Pay, and Google Pay.",
   location: "Alexandria, Egypt",
   since: "September 2017",
   yearsOfExperience: "7+",
@@ -73,6 +73,11 @@ export const blogPosts = [
   },
 ];
 
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
   id: number;
   name: string;
@@ -83,6 +88,7 @@ export type Project = {
   image: string;
   linkLabel: string;
   imageAlt: string;
+  links?: ProjectLink[];
 };
 
 export const projects: Project[] = [
@@ -90,13 +96,24 @@ export const projects: Project[] = [
     id: 5,
     name: "Klu",
     description:
-      "AI-powered platform I build at Watania. It connects customers with professionals through intelligent experiences.",
+      "Two apps I build at Watania. My KLU is where people find salons, spas, classes, and other services nearby, compare reviews, see the price, and book a time. KLU Business is the salon side: appointments, staff schedules, customers, payments, and how the day is going. Both sit on klu.com.sa.",
     technologies: ["Flutter", "AI Agents", "OpenAI", "Firebase", "Clean Architecture"],
     githubUrl: "#",
-    liveUrl: "#",
-    image: "",
-    linkLabel: "",
-    imageAlt: "Klu",
+    liveUrl: "https://klu.com.sa/",
+    image: "/projects/klu.png",
+    linkLabel: "Visit site",
+    imageAlt: "KLU app icon",
+    links: [
+      { label: "Visit site", href: "https://klu.com.sa/" },
+      {
+        label: "My KLU",
+        href: "https://play.google.com/store/apps/details?id=com.klu.customer",
+      },
+      {
+        label: "KLU Business",
+        href: "https://play.google.com/store/apps/details?id=com.klu.employee",
+      },
+    ],
   },
   {
     id: 1,
@@ -194,9 +211,9 @@ export const workExperience: WorkExperience[] = [
     startDate: "September 2023",
     endDate: "Present",
     description:
-      "I take products from concept through design, test, release, and support. At Watania I build Klu, an AI platform that connects customers with professionals.",
+      "I take products from concept through design, test, release, and support. At Watania I build Klu: My KLU for booking salons, spas, and other services, and KLU Business for appointments, staff, customers, and payments.",
     achievements: [
-      "Build Klu, an AI platform connecting customers with professionals",
+      "Ship My KLU and KLU Business, live on klu.com.sa and Google Play",
       "Run the lifecycle: concept, design, test, release, and support",
       "Turn a specific requirement into a concrete approach",
       "Write unit and UI tests to catch failures",

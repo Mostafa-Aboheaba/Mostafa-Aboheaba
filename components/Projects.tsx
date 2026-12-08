@@ -33,12 +33,17 @@ export const Projects = () => {
         <SectionHeading
           index="05"
           title="Featured Projects"
-          lede="Klu at Watania, then schools, homes, sandwiches, and bookings."
+          lede="Klu for customers and salons, then schools, homes, sandwiches, and bookings."
         />
 
         <div className="flex flex-col gap-8">
           {projects.map((project, index) => {
             const imageFirst = index % 2 === 0;
+            const links =
+              project.links?.filter((link) => link.href && link.href !== "#") ??
+              (project.liveUrl && project.liveUrl !== "#"
+                ? [{ label: project.linkLabel, href: project.liveUrl }]
+                : []);
             return (
               <AnimatedCard key={project.id} delay={index * 0.06}>
                 <article className="grid overflow-hidden rounded-[1.4rem] border border-line bg-elevated md:grid-cols-2">
@@ -59,8 +64,7 @@ export const Projects = () => {
                       />
                     ) : (
                       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_center,var(--accent-soft),transparent_70%)]">
-                        <p className="font-display text-6xl italic tracking-[-0.04em] text-fg">Klu</p>
-                        <p className="text-xs uppercase tracking-[0.22em] text-accent">Watania</p>
+                        <p className="font-display text-6xl italic tracking-[-0.04em] text-fg">{project.name}</p>
                       </div>
                     )}
                   </motion.div>
@@ -79,18 +83,23 @@ export const Projects = () => {
                         </li>
                       ))}
                     </ul>
-                    {project.liveUrl && project.liveUrl !== "#" && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => trackProjectClick(project.name, project.liveUrl)}
-                        className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-fg"
-                        aria-label={`${project.linkLabel} for ${project.name}`}
-                      >
-                        <span className="border-b border-accent pb-0.5">{project.linkLabel}</span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
+                    {links.length > 0 && (
+                      <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
+                        {links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => trackProjectClick(project.name, link.href)}
+                            className="inline-flex items-center gap-2 text-sm font-medium text-fg"
+                            aria-label={`${link.label} for ${project.name}`}
+                          >
+                            <span className="border-b border-accent pb-0.5">{link.label}</span>
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </article>
