@@ -1,12 +1,33 @@
 import type { Metadata } from "next";
+import { Fraunces, IBM_Plex_Sans_Arabic, Outfit } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navigation } from "@/components/Navigation";
 import { siteConfig } from "@/data/config";
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-outfit",
+});
+
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-arabic",
+});
+
 export const metadata: Metadata = {
-  title: "Senior Mobile Software Engineer | Personal Portfolio",
-  description: "Personal branding website showcasing mobile development expertise, projects, and tech blog posts",
+  title: "Mostafa Aboheaba — Software Engineer, Alexandria",
+  description:
+    "Software for schools, Shaety property search, food ordering, service booking, and Klu. Alexandria, Egypt.",
 };
 
 export default function RootLayout({
@@ -15,8 +36,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
-      <body className="antialiased">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`dark ${fraunces.variable} ${outfit.variable} ${arabic.variable}`}
+    >
+      <body className="bg-bg font-body text-fg antialiased">
         {siteConfig.googleAnalyticsId && (
           <>
             <script
@@ -32,11 +57,10 @@ export default function RootLayout({
                   gtag('js', new Date());
                   gtag('config', '${siteConfig.googleAnalyticsId}', {
                     page_path: window.location.pathname,
-                    debug_mode: ${process.env.NODE_ENV === 'development' ? 'true' : 'false'}
+                    debug_mode: ${process.env.NODE_ENV === "development" ? "true" : "false"}
                   });
-                  
-                  // Debug logging in development
-                  if (${process.env.NODE_ENV === 'development'}) {
+
+                  if (${process.env.NODE_ENV === "development"}) {
                     console.log('[GA] Google Analytics initialized with ID: ${siteConfig.googleAnalyticsId}');
                     console.log('[GA] You can test events in the browser console using: window.gtag("event", "test_event", {test: true})');
                   }
@@ -55,6 +79,7 @@ export default function RootLayout({
             `,
           }}
         />
+        <div className="grain" aria-hidden="true" />
         <ThemeProvider>
           <Navigation />
           {children}
@@ -63,4 +88,3 @@ export default function RootLayout({
     </html>
   );
 }
-

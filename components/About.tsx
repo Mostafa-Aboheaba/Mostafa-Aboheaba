@@ -2,7 +2,7 @@
 
 import { personalInfo } from "@/data/config";
 import { MapPin, Calendar } from "lucide-react";
-import { AnimatedSection } from "./AnimatedSection";
+import { SectionHeading } from "./SectionHeading";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { trackSectionView } from "@/utils/analytics";
@@ -10,7 +10,7 @@ import { useEffect } from "react";
 
 export const About = () => {
   const { ref, inView } = useInView({
-    threshold: 0.3,
+    threshold: 0.25,
     triggerOnce: true,
   });
 
@@ -24,44 +24,31 @@ export const About = () => {
     <section
       ref={ref}
       id="about"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-black"
+      className="border-t border-line px-5 py-16 sm:px-6 lg:px-8 lg:py-24"
     >
-      <div className="max-w-4xl mx-auto">
-        <AnimatedSection>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center text-gray-900 dark:text-white mb-12">
-            About Me
-          </h2>
-        </AnimatedSection>
-        <AnimatedSection delay={0.2}>
-          <motion.div
-            className="bg-gray-50 dark:bg-gray-900 border border-orange-200 dark:border-orange-500/20 rounded-2xl p-8 md:p-12 shadow-lg hover:shadow-xl hover:shadow-orange-500/20 transition-shadow duration-300"
-            whileHover={{ y: -5 }}
-          >
-            <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
-              {personalInfo.about}
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading index="01" title="About Me" />
+        <motion.div
+          initial={{ y: 16 }}
+          animate={inView ? { y: 0 } : { y: 16 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl"
+        >
+          <p className="text-lg leading-relaxed text-fg md:text-xl md:leading-relaxed">
+            {personalInfo.about}
+          </p>
+          <div className="mt-8 flex flex-col gap-4 text-muted sm:flex-row sm:gap-8">
+            <p className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
+              <span>{personalInfo.location}</span>
             </p>
-            <div className="flex flex-col sm:flex-row gap-6 text-gray-600 dark:text-gray-400">
-              <motion.div
-                className="flex items-center gap-2"
-                whileHover={{ scale: 1.05, x: 5 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <MapPin className="w-5 h-5 text-orange-500 dark:text-orange-400" />
-                <span>{personalInfo.location}</span>
-              </motion.div>
-              <motion.div
-                className="flex items-center gap-2"
-                whileHover={{ scale: 1.05, x: 5 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <Calendar className="w-5 h-5 text-orange-500 dark:text-orange-400" />
-                <span>{personalInfo.yearsOfExperience} Years Experience</span>
-              </motion.div>
-            </div>
-          </motion.div>
-        </AnimatedSection>
+            <p className="flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-accent" aria-hidden="true" />
+              <span>Since {personalInfo.since}</span>
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
 };
-
